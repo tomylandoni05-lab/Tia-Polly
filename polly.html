@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>El Bar de la Tía Polly</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#554300",
+                      "outline": "#99907c",
+                      "outline-variant": "#4d4635",
+                      "background": "#131313",
+                      "on-primary-fixed": "#241a00",
+                      "tertiary-container": "#e3aa00",
+                      "on-background": "#e5e2e1",
+                      "on-secondary-fixed": "#410000",
+                      "surface-container-low": "#1c1b1b",
+                      "surface": "#131313",
+                      "secondary-fixed": "#ffdad5",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-dim": "#131313",
+                      "inverse-primary": "#735c00",
+                      "secondary": "#ffb4a9",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary": "#402d00",
+                      "on-secondary": "#690001",
+                      "on-surface": "#e5e2e1",
+                      "tertiary-fixed-dim": "#fbbc00",
+                      "primary-fixed-dim": "#e9c349",
+                      "on-tertiary-container": "#5a4100",
+                      "secondary-container": "#910a07",
+                      "secondary-fixed-dim": "#ffb4a9",
+                      "surface-container-highest": "#353534",
+                      "on-surface-variant": "#d0c5af",
+                      "on-secondary-fixed-variant": "#910a07",
+                      "tertiary-fixed": "#ffdfa0",
+                      "primary-container": "#d4af37",
+                      "on-error": "#690005",
+                      "surface-tint": "#e9c349",
+                      "surface-container-high": "#2a2a2a",
+                      "on-primary": "#3c2f00",
+                      "primary": "#f2ca50",
+                      "error": "#ffb4ab",
+                      "surface-variant": "#353534",
+                      "on-tertiary-fixed-variant": "#5c4300",
+                      "on-secondary-container": "#ff9a8b",
+                      "inverse-on-surface": "#313030",
+                      "on-primary-fixed-variant": "#574500",
+                      "surface-bright": "#393939",
+                      "tertiary": "#ffc640",
+                      "error-container": "#93000a",
+                      "surface-container": "#201f1f",
+                      "primary-fixed": "#ffe088",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary-fixed": "#261a00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "unit": "4px",
+                      "gutter": "24px",
+                      "margin": "40px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Noto Serif"
+                      ],
+                      "label-sm": [
+                              "Be Vietnam Pro"
+                      ],
+                      "display-xl": [
+                              "Noto Serif"
+                      ],
+                      "headline-md": [
+                              "Noto Serif"
+                      ],
+                      "body-lg": [
+                              "Be Vietnam Pro"
+                      ],
+                      "body-md": [
+                              "Be Vietnam Pro"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-xl": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+      </script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;family=Noto+Serif:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased relative min-h-screen">
+<div class="grain-overlay"></div>
+<!-- TopAppBar Component -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-4 bg-zinc-950/90 backdrop-blur-md text-amber-500 font-serif tracking-widest uppercase docked full-width border-b border-amber-500/30 shadow-[0_4px_20px_rgba(212,175,55,0.1)]">
+<div class="text-2xl font-serif text-amber-500 tracking-tighter">El Bar de la Tía Polly</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-zinc-400 hover:text-amber-200 transition-colors font-label-sm text-label-sm" href="#about">La Logia</a>
+<a class="text-zinc-400 hover:text-amber-200 transition-colors font-label-sm text-label-sm" href="#carta">La Carta</a>
+<a class="text-zinc-400 hover:text-amber-200 transition-colors font-label-sm text-label-sm" href="#locations">Reservas</a>
+</div>
+
+<button class="md:hidden text-amber-500">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center px-8 pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Speakeasy Bar Interior" class="w-full h-full object-cover object-center opacity-40 mix-blend-luminosity" data-alt="A dark, moody, cinematic shot of a 1920s speakeasy bar interior. Deep charcoal shadows obscure the edges of the room while amber light spills warmly across polished mahogany surfaces and brass fixtures. The atmosphere is tense, exclusive, and saturated with a gritty industrial elegance reminiscent of vintage Birmingham. Smoke hangs lightly in the air, catching the glint of crystal glasses." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhcVSrdQ8cjfMkSYNBiR_CZwWKPkqWGOvy3RCvSieUO6KHT14YiaidM7lAPmPhJXVv8VyOSwtG_auyV7pXN51JxbdLH3MF84xptVneXlUw4qADtGqSI6ENncj3cKZcBAPeLE8-8nVI6cXyGN3MnBLcNUfuyeUtxax3MFn06Xd7pD4YVE0wEHSi9FrQeun3N39U-xGMEIRjuXPL0BY1rvDVuvr6egA1a4vv1QGdnEG5vrgcq7y5pj6yRpQSLepu2FLDKQNvBfsm8l5N"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
+<h1 class="font-display-xl text-display-xl text-primary-container mb-6 text-glow">El Bar de la Tía Polly</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-12 italic">"Inspirado en la serie Peaky Blinders"</p>
+<a href="#locations" class="px-8 py-4 border border-primary-container text-primary-container hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 font-label-sm text-label-sm rounded uppercase tracking-widest bg-transparent inline-block">
+                    Reservá tu mesa
+                </a>
+</div>
+</section>
+<!-- About Section -->
+<section id="about" class="py-32 px-8 max-w-container-max mx-auto relative">
+<div class="flex items-center justify-center mb-16">
+<div class="h-px bg-primary-container/30 w-24"></div>
+<div class="h-px bg-primary-container w-12 mx-2"></div>
+<div class="h-px bg-primary-container/30 w-24"></div>
+</div>
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary-container mb-8">El Concepto</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                        Adéntrate en la atmósfera clandestina de los años 20. Un refugio donde la elegancia industrial de Birmingham se encuentra con la pasión nocturna de Buenos Aires. 
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Negocios en susurros, cristalería pesada y el inconfundible aroma a humo y madera fina. Aquí, las reglas las dictamos nosotros.
+                    </p>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 border border-primary-container/20 rounded-lg transform rotate-2 transition-transform group-hover:rotate-1"></div>
+<img alt="Bartender pouring drink" class="relative z-10 w-full h-[500px] object-cover rounded shadow-[0_10px_30px_rgba(212,175,55,0.1)] grayscale hover:grayscale-0 transition-all duration-700" data-alt="A close-up, atmospheric shot of a bartender's hands pouring a dark amber liquid into a heavy crystal rocks glass. The lighting is low and dramatic, highlighting the rich textures of the brass bar rail and the rough, tactile fabric of a vintage tweed vest. The scene exudes a secretive, premium 1920s speakeasy vibe with deep charcoal and warm gold tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCusNaqz2dAXnY2ViZJIPBcPV5sgqNPrHQ88A-KkWIpxA4hVdEt2I0tOU4gw3xs4bshywPUgq-sOpNiZzdyCmtFVUlVn2fSjIEFsXj4edKmMCTwaJfQXVLccGfjoXuJQdHm-2_AsDPCzG2FA0VKZbm6lTsfJQfQCu52DMl5NfuflvYd8kgksZkivb7Ae40SphxI3o3f0C41sruZoCVIkTetcSBYH_40ywOvL21xgEMTFarEFSOX575iAseOcVpv6M-2vL8jUiX9YOmj"/>
+</div>
+</div>
+</section>
+<!-- Carta Section -->
+<section id="carta" class="py-32 px-8 bg-surface-container-lowest border-y border-surface-container-highest">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-center text-primary-container mb-4">La Carta</h2>
+<p class="text-center text-on-surface-variant font-body-md text-body-md mb-12">Nuestros tragos, cervezas y fuentes para compartir</p>
+<!-- Tab buttons -->
+<div class="flex justify-center gap-4 mb-8 flex-wrap">
+  <button onclick="showMenu('liniers')" id="tab-liniers" class="px-6 py-2 border border-primary-container text-primary-container bg-primary-container/10 hover:bg-primary-container hover:text-on-primary-container transition-all font-label-sm text-label-sm rounded uppercase tracking-widest menu-tab active-tab">
+    Liniers
+  </button>
+  <button onclick="showMenu('valeria')" id="tab-valeria" class="px-6 py-2 border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary-container transition-all font-label-sm text-label-sm rounded uppercase tracking-widest menu-tab">
+    Valeria del Mar
+  </button>
+</div>
+<!-- Menu iframe -->
+<div class="relative w-full rounded border border-surface-container-highest overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.5)]" style="height: 700px;">
+  <div id="menu-loader" class="absolute inset-0 flex items-center justify-center bg-surface-container z-10">
+    <div class="text-center">
+      <div class="w-8 h-8 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+      <p class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-widest">Cargando carta...</p>
+    </div>
+  </div>
+  <iframe id="menu-frame" src="https://queresto.com/elbardelatiapolly" class="w-full h-full border-0" onload="document.getElementById('menu-loader').style.display='none'" title="Carta El Bar de la Tía Polly"></iframe>
+</div>
+<p class="text-center text-on-surface-variant/50 font-label-sm text-label-sm mt-4 uppercase tracking-widest">
+  ¿Problemas para ver la carta? <a href="https://queresto.com/elbardelatiapolly" target="_blank" class="text-amber-500/70 hover:text-amber-400 underline">Abrila acá</a>
+</p>
+</div>
+</section>
+
+<!-- Locations Section -->
+<section id="locations" class="py-32 px-8 bg-surface-container-low border-y border-surface-container-highest">
+<div class="max-w-container-max mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-center text-primary-container mb-16">Reservá tu Mesa</h2>
+<div class="grid md:grid-cols-2 gap-8">
+<!-- Location 1 -->
+<div class="bg-surface p-8 border border-surface-container-highest hover:border-primary-container/50 rounded transition-all duration-300 hover:shadow-[0_10px_30px_rgba(212,175,55,0.1)] group">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 group-hover:text-primary-container transition-colors">Liniers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 font-mono">Patrón 7396 esq. Montiel</p>
+<a href="https://wa.link/o4vndz" target="_blank" class="w-full py-3 border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary-container transition-all flex items-center justify-center gap-2 font-label-sm text-label-sm uppercase rounded block text-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="forum">forum</span>
+                            Reservar (WhatsApp)
+                        </a>
+</div>
+<!-- Location 2 -->
+<div class="bg-surface p-8 border border-surface-container-highest hover:border-primary-container/50 rounded transition-all duration-300 hover:shadow-[0_10px_30px_rgba(212,175,55,0.1)] group">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2 group-hover:text-primary-container transition-colors">Valeria del Mar</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 font-mono">Corbeta Cefiro 38</p>
+<a href="https://wa.link/fktfav" target="_blank" class="w-full py-3 border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary-container transition-all flex items-center justify-center gap-2 font-label-sm text-label-sm uppercase rounded block text-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="forum">forum</span>
+                            Reservar (WhatsApp)
+                        </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Component -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 bg-zinc-950 font-sans text-xs tracking-widest uppercase docked full-width border-t-4 border-double border-amber-900/40 shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+<div class="font-serif italic text-amber-500 text-lg">
+                El Bar de la Tía Polly
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-zinc-600 hover:text-amber-500 underline decoration-amber-900 underline-offset-4 transition-all hover:text-amber-400/50" href="#">Instagram</a>
+<a class="text-zinc-600 hover:text-amber-500 underline decoration-amber-900 underline-offset-4 transition-all hover:text-amber-400/50" href="#">WhatsApp</a>
+<a class="text-zinc-600 hover:text-amber-500 underline decoration-amber-900 underline-offset-4 transition-all hover:text-amber-400/50" href="#">Ubicaciones</a>
+<a class="text-zinc-600 hover:text-amber-500 underline decoration-amber-900 underline-offset-4 transition-all hover:text-amber-400/50" href="#">Horarios</a>
+</div>
+<div class="text-zinc-600 text-center md:text-right font-label-sm text-label-sm">
+                © 1924 El Bar de la Tía Polly. Por orden de los Peaky Blinders.
+            </div>
+</footer>
+</main>
+<script>
+function showMenu(location) {
+  const frame = document.getElementById('menu-frame');
+  const loader = document.getElementById('menu-loader');
+  const tabs = document.querySelectorAll('.menu-tab');
+  
+  tabs.forEach(t => {
+    t.classList.remove('active-tab', 'bg-primary-container/10', 'border-primary-container', 'text-primary-container');
+    t.classList.add('border-outline-variant', 'text-on-surface-variant');
+  });
+  
+  const active = document.getElementById('tab-' + location);
+  active.classList.add('bg-primary-container/10', 'border-primary-container', 'text-primary-container');
+  active.classList.remove('border-outline-variant', 'text-on-surface-variant');
+  
+  loader.style.display = 'flex';
+  // Both locations use the same menu URL for now
+  frame.src = '';
+  setTimeout(() => { frame.src = 'https://queresto.com/elbardelatiapolly'; }, 100);
+}
+</script>
+</body></html>
